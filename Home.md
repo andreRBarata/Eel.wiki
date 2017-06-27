@@ -1,0 +1,125 @@
+
+Eelscript, the language used on this terminal, is a superset of Javascript.
+It adds syntax to allow easy execution of commands native to the system and commands designed for this shell. Commands are identified by the hash symbol (i.e `#ls`). Both native and Eelscript commands are called this way.
+
+---
+
+# Command calls
+**Can be called using either of two methods:**
+
+## Stringy call (e.g `#ls src`)
+All parameters in front of the call are presumed to be strings and are split using spaces. To include a string with spaces as a single parameter quotes either single ('), double (") and template (\`) can be used.
+It is possible to use a variable in this type of call using template symbol ${code}. (e.g `#ls ${variable}`)
+
+## Standard call (e.g `#ls("src")`)
+In this form of call works like the standard functions in Javascript. Currently does not allow spaces between the command an the parameters (`#ls ("src")`).
+
+---
+
+# Pipes and Redirections
+
+It is possible to pipe two commands using the operator `|>`, and pipe a command's output to a file using `>|` and append to the file using `>>|`.
+
+*Examples:*
+	#ls |> #cat
+	#ls >| "file.txt"
+	#ls >>| "file.txt"
+
+
+---
+
+# Scope
+
+Variables and functions declared are scoped to that line and cant be access in the next line. to have an item to be accessable in all consequent line it should be declared as follows:
+
+
+``` javascript
+
+func = function () {
+	//code
+}
+
+variable = "something";
+
+```
+
+Without the usage of the let or var keywords.
+
+---
+
+# Eelscript Commands
+
+## #map &lt;callback&gt;
+
+
+
+## #reduce &lt;callback&gt;
+
+
+
+## #filter &lt;callback&gt;
+
+
+
+## #each &lt;callback&gt;
+
+
+
+## #ls [location]
+Lists the contents of a given directive
+
+
+## #mimetype &lt;file&gt;
+Get the mimetype of a file
+
+
+## #marked [markdown] [options]
+Converts markdown into html (wrapper of node module of same name)
+
+
+## #writefile &lt;path&gt; [mode]
+Writes into a file
+
+
+## #then &lt;callback&gt;
+Runs callback with the contents of the command piped in
+
+
+## #cat [location]
+Displays the contents of a file
+	(Image, sound, video or text)
+
+&nbsp;&nbsp;&nbsp;
+**-n,**
+&nbsp;&nbsp;&nbsp;
+**--number**
+		Shows line numbers (if applicable)
+
+## #pwd 
+Shows current directory
+
+
+## #echo [text...]
+Displays text or objects
+
+
+## #exec &lt;command&gt; [args...]
+Runs a native command
+
+
+## #realpath &lt;location&gt;
+Converts a relative path into an absolute path
+
+
+## #cd &lt;location&gt;
+Change the current directory
+
+
+## #handlebars &lt;text&gt; [context] [options]
+Uses handlebars on template (wrapper of node module of same name)
+
+
+## #help 
+Shows the instructions for this shell
+
+
