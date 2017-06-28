@@ -21,9 +21,11 @@ In this form of call works like the standard functions in Javascript. Currently 
 It is possible to pipe two commands using the operator `|>`, and pipe a command's output to a file using `>|` and append to the file using `>>|`.
 
 *Examples:*
+```
 	#ls |> #cat
 	#ls >| "file.txt"
 	#ls >>| "file.txt"
+```
 
 
 ---
